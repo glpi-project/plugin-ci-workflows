@@ -651,7 +651,7 @@ jobs:
       contents: "read"
     name: "Playwright tests"
     runs-on: "ubuntu-latest"
-    timeout-minutes: 60
+    timeout-minutes: 20
     # Same initialization as the GLPI core CI (docker-compose based), without sharding.
     # GLPI core is checked out at the workspace root so that all of its
     # `.github/actions/*` scripts and `docker-compose-*.yml` files are reused as-is.
@@ -749,6 +749,7 @@ jobs:
         # Run the E2E tests exactly like local dev (see core `Makefile` target `playwright`):
         # in the official `mcr.microsoft.com/playwright` container (browsers bundled),
         # using the Playwright version pinned in GLPI core's lockfile.
+        # `--global-timeout` stops a hung suite before the job timeout, so reports are still published.
         env:
           PLUGIN_KEY: ${{ inputs.plugin-key }}
         run: |
@@ -764,7 +765,7 @@ jobs:
             -e E2E_BASE_URL=http://localhost:8090 \
             --network "container:glpi-test-app" \
             "mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble" \
-            npx playwright test --project="plugin:${PLUGIN_KEY}" --reporter=html,playwright-ctrf-json-reporter,dot
+            npx playwright test --project="plugin:${PLUGIN_KEY}" --global-timeout=600000 --reporter=html,playwright-ctrf-json-reporter,dot
       - name: "Check for PHP errors"
         if: ${{ !cancelled() }}
         run: |
