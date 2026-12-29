@@ -19,6 +19,11 @@ on:
         required: false
         type: string
         default: ""
+      e2e-init-script:
+        description: "Path of a script, relative to the plugin directory, executed before the E2E (Playwright) tests, once GLPI and the plugin are installed."
+        required: false
+        type: string
+        default: ""
       extra-services:
         description: "A list of coma separated services. Available services: openldap."
         required: false
@@ -738,6 +743,13 @@ jobs:
         run: |
           docker compose exec -T app bin/console plugin:install --ansi --no-interaction --username=glpi --env=e2e_testing "${PLUGIN_KEY}"
           docker compose exec -T app bin/console plugin:activate --ansi --no-interaction --env=e2e_testing "${PLUGIN_KEY}"
+      - name: "Execute E2E init script"
+        if: ${{ !cancelled() && inputs.e2e-init-script != '' }}
+        env:
+          PLUGIN_KEY: ${{ inputs.plugin-key }}
+          E2E_INIT_SCRIPT: ${{ inputs.e2e-init-script }}
+        run: |
+          docker compose exec -T -w "/var/www/glpi/plugins/${PLUGIN_KEY}" app bash --noprofile --norc -- "$E2E_INIT_SCRIPT"
       - name: "Type-check E2E tests"
         if: ${{ !cancelled() && hashFiles(format('plugins/{0}/tsconfig.json', inputs.plugin-key)) != '' }}
         env:

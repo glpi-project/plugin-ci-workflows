@@ -48,6 +48,9 @@ jobs:
       # Optional initialization script that can be used, for instance, to install additional system dependencies.
       init-script: "./.github/workflows/init-script.sh"
 
+      # Optional script executed before the E2E (Playwright) tests, for instance to install another plugin.
+      e2e-init-script: "./.github/workflows/e2e-init-script.sh"
+
       # Optional extra services (possible values: "openldap").
       extra-services: "openldap"
 
@@ -78,6 +81,10 @@ The `db-image` parameter is a combination of the DB server engine (`mysql`, `mar
 
 An optional `init-script` parameter can be used to define the path of an initialization script. This script will be executed with `bash`.
 It can be used, for instance, to install a specific PHP extension.
+
+The `init-script` is not executed in the E2E (Playwright) tests job, which runs in its own environment. An optional `e2e-init-script` parameter can be used to define
+the path of a script for that job. It is executed with `bash`, from the plugin directory of the GLPI container, once GLPI and the plugin are installed in the `e2e_testing` environment.
+It can be used, for instance, to install another plugin that the E2E tests rely on.
 
 An optional `extra-env` secret can be used to expose additional environment variables during the PHPUnit step, for instance credentials required by tests that hit a live external API.
 
