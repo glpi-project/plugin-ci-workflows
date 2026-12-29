@@ -84,6 +84,7 @@ It can be used, for instance, to install a specific PHP extension.
 
 The `init-script` is not executed in the E2E (Playwright) tests job, which runs in its own environment. An optional `e2e-init-script` parameter can be used to define
 the path of a script for that job. It is executed with `bash`, from the plugin directory of the GLPI container, once GLPI and the plugin are installed in the `e2e_testing` environment.
+The script stops at its first failing command, which fails the job.
 It can be used, for instance, to install another plugin that the E2E tests rely on.
 
 An optional `extra-env` secret can be used to expose additional environment variables during the PHPUnit step, for instance credentials required by tests that hit a live external API.

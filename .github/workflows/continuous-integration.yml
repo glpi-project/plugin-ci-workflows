@@ -749,7 +749,7 @@ jobs:
           PLUGIN_KEY: ${{ inputs.plugin-key }}
           E2E_INIT_SCRIPT: ${{ inputs.e2e-init-script }}
         run: |
-          docker compose exec -T -w "/var/www/glpi/plugins/${PLUGIN_KEY}" app bash --noprofile --norc -- "$E2E_INIT_SCRIPT"
+          docker compose exec -T -w "/var/www/glpi/plugins/${PLUGIN_KEY}" app bash --noprofile --norc -e -o pipefail -- "$E2E_INIT_SCRIPT"
       - name: "Type-check E2E tests"
         if: ${{ !cancelled() && hashFiles(format('plugins/{0}/tsconfig.json', inputs.plugin-key)) != '' }}
         env:
