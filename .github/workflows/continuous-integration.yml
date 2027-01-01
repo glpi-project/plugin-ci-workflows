@@ -807,7 +807,7 @@ jobs:
           fi
       - name: "Publish test summary results"
         if: ${{ !cancelled() && steps.collect-reports.outputs.ctrf-exists == 'true' }}
-        uses: "ctrf-io/github-test-reporter@c2e2997afb89a9a515d83121ce7499e272630446" # v1.4.0
+        uses: "ctrf-io/github-test-reporter@fdea40942e2afa76f3e6c21a5c411f934c2a0404" # v1.6.0
         with:
           report-path: "ctrf/ctrf-report.json"
           collapse-large-reports: true
